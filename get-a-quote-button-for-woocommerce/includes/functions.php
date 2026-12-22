@@ -250,7 +250,7 @@ if ( ! function_exists( 'wpb_gqb_template_to_plain_text' ) ) {
  * customize the wording/order using dynamic tags without touching code.
  *
  * Available tags for the item template: {product_name}, {sku}, {price},
- * {quantity}, {subtotal}, {product_id}, {product_url}.
+ * {quantity}, {subtotal}, {product_id}, {product_url}, {brands} (Pro).
  * Available tags for the total template: {total}, {subtotal}, {items_count}.
  *
  * The templates may also carry basic HTML formatting - see
@@ -314,6 +314,7 @@ if ( ! function_exists( 'wpb_gqb_build_quote_list_content' ) ) {
 				array(
 					'{product_name}' => $esc( $product->get_name() ),
 					'{sku}'          => $esc( $sku ),
+					'{brands}'       => $esc( wpb_gqb_get_product_brands( $product ) ),
 					'{product_id}'   => $product->get_id(),
 					'{product_url}'  => $is_html ? esc_url( $product_url ) : $product_url,
 					'{quantity}'     => $qty,
@@ -396,6 +397,13 @@ if ( ! function_exists( 'wpb_gqb_build_cart_content' ) ) {
 
 			$output .= "- {$name}\n";
 			$output .= '  ' . esc_html__( 'SKU', 'get-a-quote-button' ) . ": {$sku}\n";
+
+			$brands = wpb_gqb_get_product_brands( $product );
+
+			if ( '' !== $brands ) {
+				$output .= '  ' . esc_html__( 'Brand', 'get-a-quote-button' ) . ": {$brands}\n";
+			}
+
 			$output .= '  ' . esc_html__( 'Price', 'get-a-quote-button' ) . ": {$currency_symbol}{$price}\n";
 			$output .= '  ' . esc_html__( 'Quantity', 'get-a-quote-button' ) . ": {$qty}\n";
 			$output .= '  ' . esc_html__( 'Subtotal', 'get-a-quote-button' ) . ": {$currency_symbol}{$subtotal}\n\n";
@@ -432,8 +440,8 @@ if ( ! function_exists( 'wpb_gqb_build_cart_content' ) ) {
  * (`quote_settings` option) so the wording/order is customizable via
  * dynamic tags.
  *
- * Available tags: {product_name}, {product_id}, {sku}, {price}, {quantity},
- * {total}, {product_url}, {variations}, {custom_fields}. The template may also
+ * Available tags: {product_name}, {product_id}, {sku}, {brands} (Pro), {price},
+ * {quantity}, {total}, {product_url}, {variations}, {custom_fields}. The template may also
  * carry basic HTML formatting - see wpb_gqb_build_quote_list_content().
  *
  * @param object $product The WooCommerce product.
@@ -506,6 +514,7 @@ if ( ! function_exists( 'wpb_gqb_build_single_product_summary' ) ) {
 				'{product_name}'  => $esc( get_the_title( $id ) ),
 				'{product_id}'    => $id,
 				'{sku}'           => $esc( $product->get_sku() ),
+				'{brands}'        => $esc( wpb_gqb_get_product_brands( $product ) ),
 				'{price}'         => $esc( $currency_symbol . wc_format_decimal( $price, 2 ) ),
 				'{quantity}'      => $qty,
 				'{total}'         => $esc( $currency_symbol . wc_format_decimal( $price * $qty, 2 ) ),
@@ -518,5 +527,59 @@ if ( ! function_exists( 'wpb_gqb_build_single_product_summary' ) ) {
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
 
 		return apply_filters( 'wpb_gqb_full_product_data_summary', $output, $id );
+	}
+}
+
+/**
+ * Get the brand name(s) of a WooCommerce product as a comma-separated string.
+ *
+ * Pro-only. Supports WooCommerce's built-in Brands taxonomy (`product_brand`,
+ * core since WooCommerce 9.6) plus the popular Perfect Brands (`pwb-brand`)
+ * and YITH Brands (`yith_product_brand`) plugins. A variation reads its
+ * parent product's brands, since brands are assigned to the parent.
+ *
+ * @since 6.7.6
+ * @param WC_Product|int $product The product object or ID.
+ * @return string Empty string when no brand is set, no brand taxonomy is
+ *                registered, or the site has no Pro license.
+ */
+if ( ! function_exists( 'wpb_gqb_get_product_brands' ) ) {
+
+	function wpb_gqb_get_product_brands( $product ) {
+		if ( ! function_exists( 'wpb_gqb_fs' ) || ! wpb_gqb_fs()->can_use_premium_code__premium_only() ) {
+			return '';
+		}
+
+		if ( ! is_object( $product ) ) {
+			$product = function_exists( 'wc_get_product' ) ? wc_get_product( $product ) : null;
+		}
+
+		if ( ! is_object( $product ) ) {
+			return '';
+		}
+
+		$product_id = $product->is_type( 'variation' ) ? $product->get_parent_id() : $product->get_id();
+		$taxonomies = apply_filters( 'wpb_gqb_product_brand_taxonomies', array( 'product_brand', 'pwb-brand', 'yith_product_brand' ) );
+		$brands     = array();
+
+		foreach ( (array) $taxonomies as $taxonomy ) {
+			if ( ! taxonomy_exists( $taxonomy ) ) {
+				continue;
+			}
+
+			$terms = get_the_terms( $product_id, $taxonomy );
+
+			if ( empty( $terms ) || is_wp_error( $terms ) ) {
+				continue;
+			}
+
+			foreach ( $terms as $term ) {
+				$brands[] = html_entity_decode( $term->name, ENT_QUOTES, 'UTF-8' );
+			}
+		}
+
+		$brands = implode( ', ', array_unique( $brands ) );
+
+		return apply_filters( 'wpb_gqb_product_brands', $brands, $product_id );
 	}
 }

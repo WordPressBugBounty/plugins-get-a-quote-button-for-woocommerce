@@ -4,8 +4,8 @@ Plugin URI: https://wpbean.com/
 Contributors: wpbean
 Tags: quote, request a quote, request a quote button, woocommerce request for quote, woocommerce contact form 7
 Requires at least: 6.2
-Tested up to: 7.1
-Stable tag: 6.7.5
+Tested up to: 7.2
+Stable tag: 6.7.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -37,36 +37,36 @@ Trusted by over 6,000 active websites, this plugin delivers a reliable and effic
 
 https://youtu.be/_0gT9mKoVHI
 
-### WooCommerce Request a Quote Key Features
+### WooCommerce Request a Quote – Key Features
 
-* WooCommerce request a quote button on the product details page.
-* Multi-product quote system with basic settings.
-* WooCommerce Product Quotation button on the WooCommerce products grid.
-* Quote button shortcode to show any contact from anywhere on the site.
-* Option for showing WooCommerce product title on the email body and the popup form.
-* The quote button can be enabled only for guest users.
-* The quote button can be shown only for the out-of-stock or the featured products.
-* The WooCommerce quotation button text, color, size, and form popup width changing options in settings.
-* CloudFlare Turnstile support.
-* Very easy to use.
-* RTL and multi-language ready.
+- Easily add a **Request a Quote button** to individual WooCommerce product pages.
+- Enable a **multi-product quote system** to let customers request quotes for multiple products.
+- Display **Request a Quote buttons on WooCommerce shop and product archive pages**.
+- Use a **quote button shortcode** to display quote forms or buttons anywhere on your website.
+- Automatically include **WooCommerce product titles** in the popup form and quote notification emails.
+- Show the quote button **only to guest users** with flexible visibility settings.
+- Display quote buttons selectively for **out-of-stock or featured products**.
+- Customize **quote button text, colors, size, and popup form width** directly from the plugin settings.
+- Protect quote forms against spam with **Cloudflare Turnstile integration**.
+- Easy to configure with a **beginner-friendly interface** and no complicated setup.
+- Fully **RTL-compatible and translation-ready** for multilingual WooCommerce stores.
 
 ### Pro Features
 
-* Add quote buttons to specific products.
-* Add the quote button to specific products, product categories, product tags, product variations, featured products, product types, stock statuses, user statuses, user roles, and more.
-* <strong>WooCommerce Price on request</strong>: Option to hide the Add to Cart button and product price when the quote button is enabled.
-* Multi-product quote system with full settings. Full control over page layouts and mini-quote widgets.
-* Send the quote emails to the WooCommerce product vendor/author email address.
-* Include comprehensive <strong><a href="https://docs.wpbean.com/docs/get-a-quote-button-for-woocommerce/pro-version/getting-product-information-with-the-email/" target="_blank">product informations</a></strong> in quote emails, including title, price, SKU, ID, URL, stock status, variations, and much more.
-* Create multiple quote buttons with different contact forms, each assigned to specific groups of products.
-* Add custom quote buttons directly to WooCommerce hooks using the built-in quote button generator.
-* Add custom Get a Quote buttons directly from the Elementor editor.
-* Add a quote button to the cart page and collect detailed information about all cart items.
-* Customize the typography, text, size, spacing, and appearance of each quote button.
-* Redirect to a thank you page after form submission.
-* Settings for closing the pop-up after successfully submitting the form.
-* Button and pop-up style settings for changing the background, spacing, and typography.
+* **Advanced Quote Button Display Rules:** Show quote buttons only on selected WooCommerce products or based on specific display conditions.
+* **Flexible Product & User Conditions:** Display quote buttons based on products, product categories, tags, variations, featured products, product types, stock statuses, user login status, user roles, and more.
+* **WooCommerce Price on Request:** Hide product prices and the Add to Cart button whenever the quote button is displayed.
+* **Advanced Multi-Product Quote System:** Let customers add multiple products to a quote request, with full control over quote page layouts and mini-quote widgets.
+* **Vendor Email Notifications:** Send quote request emails directly to the relevant WooCommerce product vendor or author.
+* **Detailed Product Information in Emails:** Include product titles, prices, SKUs, IDs, URLs, stock statuses, variations, and other product details in quote request emails. [Learn more](https://docs.wpbean.com/docs/get-a-quote-button-for-woocommerce/pro-version/getting-product-information-with-the-email/).
+* **Multiple Quote Buttons & Contact Forms:** Create multiple quote buttons with different contact forms and assign each button to specific product groups.
+* **Custom Quote Buttons with WooCommerce Hooks:** Generate and add custom quote buttons directly to WooCommerce hooks using the built-in button generator.
+* **Elementor Quote Button Integration:** Create and customize Get a Quote buttons directly from the Elementor editor.
+* **Quote Button on Cart Page:** Add a quote button to the WooCommerce cart page and collect detailed information about all cart items.
+* **Advanced Button Customization:** Customize individual quote buttons, including text, typography, size, spacing, and appearance.
+* **Custom Thank You Page Redirect:** Redirect customers to a custom thank you page after successfully submitting a quote request.
+* **Automatic Popup Closing:** Choose whether to automatically close the quote form popup after successful submission.
+* **Popup & Button Styling Options:** Customize button and popup backgrounds, typography, spacing, and other visual settings.
 
 
 ### CF7 Addons Support
@@ -379,5 +379,10 @@ With this plugin, you can hide the cart button and product price. Additionally, 
 * Improved: Database update and WPML migration queries hardened to meet the WordPress Plugin Check standards.
 * Removed an unused variable from the review notice.
 * Updated the minimum required WordPress version to 6.2.
+
+= Version 6.7.6 =
+* Added (Pro): Product Brands support in the quote request emails. Works with the WooCommerce built-in Brands, Perfect Brands and YITH Brands.
+* Added (Pro): New "Product Brands" data type for the CF7 "Quote Product Data" form-tag and a new {gqb_product_brands} WPForms smart tag.
+* Added (Pro): New {brands} tag for the Single Product and Quote List Item templates, and a Brand line in the cart page quote data.
 
 == Upgrade notice ==

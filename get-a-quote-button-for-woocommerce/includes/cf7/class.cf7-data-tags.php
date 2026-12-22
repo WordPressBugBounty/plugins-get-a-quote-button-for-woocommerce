@@ -293,6 +293,10 @@ class WPB_GQB_CF7_Product_Data_Tags {
 				$output = esc_html( $product->get_sku() );
 				break;
 
+			case 'product-brands':
+				$output = esc_html( wpb_gqb_get_product_brands( $product ) );
+				break;
+
 			case 'product-price':
 				if ( $product->is_type( 'variable' ) ) {
 					if ( isset( $_POST['wpb_gqb_variation_price'] ) ) {
